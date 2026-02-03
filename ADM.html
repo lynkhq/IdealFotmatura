@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formatura Ideal | Painel ADM</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Base visual do projeto -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- CSS exclusivo do ADM -->
+  <link rel="stylesheet" href="ADM.css" />
+</head>
+
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="dashboard-sidebar admin-sidebar">
+      <div class="brand">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <i class="ph-fill ph-graduation-cap" style="font-size: 1.6rem; color: var(--gold-primary);"></i>
+          <h1 style="color: var(--gold-primary); font-family: 'Cinzel'; font-size: 1.2rem; margin:0;">FORMATURA IDEAL</h1>
+        </div>
+        <span style="color: var(--text-muted); font-size: 0.7rem; letter-spacing: 2px;">PAINEL ADMIN</span>
+      </div>
+
+      <nav class="admin-nav">
+        <button class="dash-nav-btn active" data-view="adm-dashboard"><i class="ph ph-squares-four"></i> Visão Geral</button>
+        <button class="dash-nav-btn" data-view="adm-turmas"><i class="ph ph-users-three"></i> Turmas</button>
+        <button class="dash-nav-btn" data-view="adm-alunos"><i class="ph ph-user-list"></i> Alunos</button>
+        <button class="dash-nav-btn" data-view="adm-financeiro"><i class="ph ph-chart-pie-slice"></i> Financeiro</button>
+        <button class="dash-nav-btn" data-view="adm-config"><i class="ph ph-gear"></i> Config</button>
+      </nav>
+
+      <div class="user-mini admin-user-mini">
+        <div class="user-avatar" id="adm-user-initials">ADM</div>
+        <div style="flex:1;">
+          <p id="adm-user-name" style="font-size:0.9rem; color:#fff; margin:0;">Administrador</p>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Gestão de Turmas</p>
+        </div>
+        <a href="index.html" class="icon-btn" title="Voltar ao site"><i class="ph ph-house"></i></a>
+      </div>
+    </aside>
+
+    <main class="dashboard-main admin-main">
+      <!-- =========================
+           DASHBOARD
+      ========================== -->
+      <section id="adm-dashboard" class="view-section active">
+        <header class="view-header" id="adm-dashboard-header">
+          <h2>Visão Geral</h2>
+          <p style="color:var(--text-muted);">Resumo geral de turmas, alunos e financeiro.</p>
+        </header>
+
+        <div class="dash-grid" id="adm-dashboard-cards">
+          <!-- Injetado via JS -->
+        </div>
+
+        <div class="admin-split">
+          <div>
+            <h3 class="adm-section-title">Últimas movimentações</h3>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Aluno</th>
+                    <th>Turma</th>
+                    <th>Valor</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-dashboard-movements"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="adm-section-title">Visão rápida</h3>
+            <div class="dash-card" id="adm-quick-insights">
+              <!-- Injetado via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+           TURMAS
+      ========================== -->
+      <section id="adm-turmas" class="view-section">
+        <header class="view-header">
+          <h2>Turmas</h2>
+          <p>Crie e gerencie turmas do Ensino Fundamental ou Ensino Médio.</p>
+        </header>
+
+        <div class="admin-split admin-split-top">
+          <div class="dash-card">
+            <div class="admin-card-header">
+              <h3 style="margin:0;">Adicionar turma</h3>
+              <span class="admin-hint">Os dados ficam salvos no navegador (LocalStorage).</span>
+            </div>
+
+            <form id="form-add-class" class="admin-form-grid">
+              <div>
+                <label class="admin-label">Nome da turma</label>
+                <input id="class-name" class="form-input" type="text" placeholder="Ex.: Turma XLII" required />
+              </div>
+
+              <div>
+                <label class="admin-label">Etapa</label>
+                <select id="class-level" class="form-input" required>
+                  <option value="medio">Ensino Médio</option>
+                  <option value="fundamental">Ensino Fundamental</option>
+                  <option value="fundamental">Ensino Infantil</option>
+                </select>
+              </div>
+
+              <div class="admin-form-actions">
+                <button class="btn btn-gold" type="submit"><i class="ph ph-plus-circle"></i> Criar turma</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="dash-card" id="adm-class-summary">
+            <!-- Injetado via JS -->
+          </div>
+        </div>
+
+        <h3 class="adm-section-title">Lista de turmas</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Turma</th>
+                <th>Etapa</th>
+                <th>Alunos</th>
+                <th>Contratado</th>
+                <th>Pago</th>
+                <th>Em aberto</th>
+                <th>Quitação</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adm-classes-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================
+           ALUNOS
+      ========================== -->
+      <section id="adm-alunos" class="view-section">
+        <header class="view-header">
+          <h2>Alunos</h2>
+          <p>Cadastre alunos por turma e acompanhe o status financeiro individual.</p>
+        </header>
+
+        <div class="dash-card">
+          <div class="admin-card-header">
+            <h3 style="margin:0;">Adicionar aluno</h3>
+            <span class="admin-hint">Vincule o aluno a uma turma e defina o valor total do contrato.</span>
+          </div>
+
+          <form id="form-add-student" class="admin-form-grid admin-form-grid-3">
+            <div>
+              <label class="admin-label">Nome do aluno</label>
+              <input id="student-name" class="form-input" type="text" placeholder="Ex.: João Lucas" required />
+            </div>
+
+            <div>
+              <label class="admin-label">Turma</label>
+              <select id="student-class" class="form-input" required></select>
+            </div>
+
+            <div>
+              <label class="admin-label">Contrato total (R$)</label>
+              <input id="student-contract" class="form-input" type="number" min="0" step="0.01" value="12500" required />
+            </div>
+
+            <div class="admin-form-actions">
+              <button class="btn btn-gold" type="submit"><i class="ph ph-user-plus"></i> Cadastrar aluno</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-filters">
+          <div class="filter-item">
+            <label class="admin-label">Filtrar por turma</label>
+            <select id="filter-class" class="form-input"></select>
+          </div>
+          <div class="filter-item">
+            <label class="admin-label">Buscar aluno</label>
+            <input id="filter-search" class="form-input" type="text" placeholder="Digite um nome..." />
+          </div>
+          <div class="filter-item filter-actions">
+            <button class="btn btn-outline" id="btn-clear-filters" type="button"><i class="ph ph-broom"></i> Limpar</button>
+          </div>
+        </div>
+
+        <h3 class="adm-section-title">Lista de alunos</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Aluno</th>
+                <th>Turma</th>
+                <th>Etapa</th>
+                <th>Contrato</th>
+                <th>Pago</th>
+                <th>Em aberto</th>
+                <th>Quitação</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adm-students-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================
+           FINANCEIRO
+      ========================== -->
+      <section id="adm-financeiro" class="view-section">
+        <header class="view-header">
+          <h2>Financeiro</h2>
+          <p>Visualize pagamentos por aluno e por turma com valores e percentuais.</p>
+        </header>
+
+        <div id="adm-finance-highlight"></div>
+
+        <div class="adm-tabs" style="margin-top: 30px;">
+          <button class="adm-tab-btn active" data-tab="tab-turma"><i class="ph ph-users-three"></i> Por turma</button>
+          <button class="adm-tab-btn" data-tab="tab-aluno"><i class="ph ph-user"></i> Por aluno</button>
+          <button class="adm-tab-btn" data-tab="tab-mov"><i class="ph ph-receipt"></i> Movimentações</button>
+        </div>
+
+        <section id="tab-turma" class="adm-tab-panel active">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Turma</th>
+                  <th>Etapa</th>
+                  <th>Contratado</th>
+                  <th>Pago</th>
+                  <th>Em aberto</th>
+                  <th>Quitação</th>
+                </tr>
+              </thead>
+              <tbody id="adm-finance-by-class"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-aluno" class="adm-tab-panel">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Turma</th>
+                  <th>Contratado</th>
+                  <th>Pago</th>
+                  <th>Em aberto</th>
+                  <th>Quitação</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="adm-finance-by-student"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-mov" class="adm-tab-panel">
+          <div class="dash-card">
+            <div class="admin-card-header" style="margin-bottom: 15px;">
+              <h3 style="margin:0;">Registrar pagamento</h3>
+              <span class="admin-hint">Use para simular/registrar valores recebidos (parcial ou total).</span>
+            </div>
+
+            <button class="btn btn-gold" id="btn-open-payment-modal" type="button">
+              <i class="ph ph-plus-circle"></i> Novo pagamento
+            </button>
+          </div>
+
+          <h3 class="adm-section-title" style="margin-top: 20px;">Histórico de pagamentos</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Aluno</th>
+                  <th>Turma</th>
+                  <th>Descrição</th>
+                  <th>Valor</th>
+                </tr>
+              </thead>
+              <tbody id="adm-payments-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- =========================
+           CONFIG
+      ========================== -->
+      <section id="adm-config" class="view-section">
+        <header class="view-header">
+          <h2>Configurações</h2>
+          <p>Exportar / importar dados e resetar o painel (LocalStorage).</p>
+        </header>
+
+        <div class="admin-split">
+          <div class="dash-card">
+            <h3 style="margin-top:0;">Backup</h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              Você pode exportar os dados em JSON para salvar um backup, ou importar um arquivo para restaurar.
+            </p>
+
+            <div class="admin-config-actions">
+              <button class="btn btn-outline" id="btn-export-json" type="button"><i class="ph ph-download-simple"></i> Exportar JSON</button>
+              <label class="btn btn-outline" for="input-import-json" style="cursor:pointer;">
+                <i class="ph ph-upload-simple"></i> Importar JSON
+              </label>
+              <input id="input-import-json" type="file" accept="application/json" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h3 style="margin-top:0;">Reset</h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              Remove todos os dados do painel no navegador e retorna ao estado inicial (dados de exemplo).
+            </p>
+            <button class="btn btn-gold" id="btn-reset-data" type="button"><i class="ph ph-trash"></i> Resetar dados</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================
+       MODAL: PAGAMENTO
+  ========================== -->
+  <div id="payment-modal" class="modal">
+    <div class="adm-modal-card">
+      <div class="adm-modal-header">
+        <h3 style="margin:0; font-family:'Cinzel';">Registrar pagamento</h3>
+        <button class="icon-btn" id="btn-close-payment-modal" type="button" aria-label="Fechar">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+
+      <form id="form-add-payment" class="admin-form-grid admin-form-grid-3" style="margin-top: 15px;">
+        <div>
+          <label class="admin-label">Aluno</label>
+          <select id="payment-student" class="form-input" required></select>
+        </div>
+
+        <div>
+          <label class="admin-label">Data</label>
+          <input id="payment-date" class="form-input" type="date" required />
+        </div>
+
+        <div>
+          <label class="admin-label">Valor (R$)</label>
+          <input id="payment-value" class="form-input" type="number" min="0" step="0.01" placeholder="Ex.: 450" required />
+        </div>
+
+        <div style="grid-column: 1 / -1;">
+          <label class="admin-label">Descrição</label>
+          <input id="payment-desc" class="form-input" type="text" placeholder="Ex.: Mensalidade 03/24, Pix, Entrada..." />
+        </div>
+
+        <div class="admin-form-actions" style="grid-column: 1 / -1;">
+          <button class="btn btn-gold" type="submit"><i class="ph ph-check-circle"></i> Salvar</button>
+          <button class="btn btn-outline" id="btn-cancel-payment" type="button">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="ADM.js"></script>
+</body>
+</html>
